@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            max-width: 450px; /* Adjusted width to fit more buttons */
+            width: 100%;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .calculator-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .display {
+            height: 65px;
+            font-size: 1.8rem;
+            text-align: right;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background-color: #e9ecef;
+            color: #212529;
+            overflow-x: auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            white-space: nowrap;
+        }
+
+        .btn {
+            height: 55px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+        
+        .section-title {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #dee2e6;
+            color: #6c757d;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2 class="calculator-title"><i class="fas fa-calculator me-2"></i>Scientific Calculator</h2>
+    
+    <div id="display" class="display">0</div>
+    
+    <div class="container text-center">
+        <div class="row g-2">
+            <div class="col-6"><button class="btn btn-danger w-100" onclick="clearDisplay()"><i class="fas fa-ban"></i> C</button></div>
+            <div class="col-6"><button class="btn btn-warning w-100" onclick="backspace()"><<i class="fas fa-backspace"></i></button></div>
+        </div>
+
+        <div class="row g-2 mt-2">
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('7')">7</button></div>
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('8')">8</button></div>
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('9')">9</button></div>
+            <div class="col"><button class="btn btn-info w-100" onclick="insert('/')">÷</button></div>
+            <div class="col"><button class="btn btn-secondary w-100" onclick="insert('(')">(</button></div>
+        </div>
+        
+        <div class="row g-2 mt-2">
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('4')">4</button></div>
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('5')">5</button></div>
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('6')">6</button></div>
+            <div class="col"><button class="btn btn-info w-100" onclick="insert('*')">×</button></div>
+            <div class="col"><button class="btn btn-secondary w-100" onclick="insert(')')">)</button></div>
+        </div>
+        
+        <div class="row g-2 mt-2">
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('1')">1</button></div>
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('2')">2</button></div>
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('3')">3</button></div>
+            <div class="col"><button class="btn btn-info w-100" onclick="insert('-')">−</button></div>
+            <div class="col"><button class="btn btn-secondary w-100" onclick="insert('**')">^</button></div>
+        </div>
+        
+        <div class="row g-2 mt-2">
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('0')">0</button></div>
+            <div class="col"><button class="btn btn-light w-100" onclick="insert('.')">.</button></div>
+            <div class="col-4"><button class="btn btn-success w-100" onclick="calculate()"><i class="fas fa-equals"></i> =</button></div>
+            <div class="col"><button class="btn btn-info w-100" onclick="insert('+')">+</button></div>
+        </div>
+
+        <h6 class="section-title mt-3">Scientific Functions</h6>
+        <div class="row g-2 mt-1">
+            <div class="col"><button class="btn btn-primary w-100" onclick="insert('Math.sin(')"><i class="fas fa-sine-wave"></i> sin</button></div>
+            <div class="col"><button class="btn btn-primary w-100" onclick="insert('Math.cos(')"><i class="fas fa-wave-square"></i> cos</button></div>
+            <div class="col"><button class="btn btn-primary w-100" onclick="insert('Math.tan(')"><i class="fas fa-project-diagram"></i> tan</button></div>
+            <div class="col"><button class="btn btn-primary w-100" onclick="insert('Math.sqrt(')"><i class="fas fa-square-root-alt"></i> √</button></div>
+        </div>
+        <div class="row g-2 mt-2">
+            <div class="col"><button class="btn btn-primary w-100" onclick="insert('Math.log(')"><i class="fas fa-chart-line"></i> log</button></div>
+            <div class="col"><button class="btn btn-primary w-100" onclick="insert('Math.exp(')"><i class="fas fa-arrow-up"></i> exp</button></div>
+            <div class="col"><button class="btn btn-primary w-100" onclick="insert('Math.PI')"><i class="fas fa-circle"></i> π</button></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById("display");
+
+    function insert(value) {
+        if (display.innerText === "0" && !isNaN(value)) {
+            display.innerText = value;
+        } else if (display.innerText === "0" && value === 'Math.PI') {
+            display.innerText = '3.1415926535'; // A more precise PI value
+        } else if (display.innerText === "0" && (value === '(' || value.includes('Math'))) {
+             display.innerText = value;
+        } else {
+            display.innerText += value;
+        }
+    }
+
+    function clearDisplay() {
+        display.innerText = "0";
+    }
+
+    function backspace() {
+        if (display.innerText.length === 1 || display.innerText === "Error" || display.innerText === "undefined") {
+            display.innerText = "0";
+        } else {
+            display.innerText = display.innerText.slice(0, -1);
+        }
+    }
+
+    function calculate() {
+        try {
+            let expression = display.innerText.replace(/×/g, '*').replace(/÷/g, '/').replace(/π/g, 'Math.PI');
+            let result = eval(expression);
+            if (typeof result === 'number') {
+                result = parseFloat(result.toPrecision(10));
+            }
+            display.innerText = result;
+        } catch {
+            display.innerText = "Error";
+        }
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', function(event) {
+        const key = event.key;
+        if (/[0-9]/.test(key) || ['+', '-', '*', '/', '.', '(', ')'].includes(key)) {
+            insert(key);
+        } else if (key === 'Enter' || key === '=') {
+            event.preventDefault();
+            calculate();
+        } else if (key === 'Escape') {
+            clearDisplay();
+        } else if (key === 'Backspace') {
+            backspace();
+        }
+    });
+</script>
+
+</body>
+</html>
